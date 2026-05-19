@@ -1,0 +1,354 @@
+/* ==========================================
+   OpenAccessPolicy.css — JSM V3 Final
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+.oa-wrapper {
+    background: #060608;
+    background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(176, 28, 28, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 85% 90%, rgba(201, 149, 42, 0.04) 0%, transparent 60%);
+    color: #F0EDE8;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 160px 5% 100px;
+}
+
+/* HEADER */
+.oa-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+.oa-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #B01C1C;
+    margin-bottom: 1.75rem;
+    padding: 5px 14px;
+    border: 1px solid rgba(176, 28, 28, 0.3);
+    border-radius: 100px;
+    background: rgba(176, 28, 28, 0.08);
+}
+
+.oa-eyebrow::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #B01C1C;
+}
+
+.oa-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.07;
+    color: #F0EDE8;
+    margin-bottom: 1.25rem;
+}
+
+.oa-header h1 em {
+    font-style: italic;
+    color: #C9952A;
+}
+
+.oa-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #8A8790;
+    line-height: 1.8;
+    max-width: 540px;
+    margin: 0 auto 2rem;
+}
+
+.oa-header-rule {
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B01C1C, transparent);
+    margin: 0 auto;
+}
+
+/* CONTAINER */
+.oa-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* SECTION LABEL */
+.oa-section-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4A4852;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.oa-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* SECTION BLOCK */
+.oa-section-block {
+    padding: 48px 0;
+}
+
+/* PROSE PANEL */
+.oa-prose-panel {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.oa-prose-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid rgba(176, 28, 28, 0.25);
+    border-radius: 4px;
+    background: rgba(176, 28, 28, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B01C1C;
+    margin-top: 4px;
+}
+
+.oa-prose-body h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+}
+
+.oa-prose-body p {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: #8A8790;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+}
+
+.oa-prose-body p:last-child {
+    margin-bottom: 0;
+}
+
+.oa-prose-body strong {
+    color: #D0CCC6;
+    font-weight: 500;
+}
+
+.oa-callout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(201, 149, 42, 0.06);
+    border: 1px solid rgba(201, 149, 42, 0.15);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-top: 1.25rem;
+}
+
+.oa-callout svg {
+    color: #C9952A;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.oa-callout p {
+    margin: 0;
+    color: #A09A8E;
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+/* DIVIDER */
+.oa-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    width: 100%;
+}
+
+/* SECTION HEADING */
+.oa-section-heading {
+    margin-bottom: 40px;
+}
+
+.oa-section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 300;
+    color: #F0EDE8;
+    margin-bottom: 0.5rem;
+}
+
+.oa-section-heading h2 em {
+    font-style: italic;
+    color: #C9952A;
+}
+
+.oa-section-heading p {
+    font-size: 0.88rem;
+    color: #8A8790;
+    font-weight: 300;
+}
+
+/* BENEFITS GRID */
+.oa-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.oa-benefit-card {
+    background: #0D0D10;
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.3s ease;
+    cursor: default;
+}
+
+.oa-benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #B01C1C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.oa-benefit-card:hover {
+    background: #111116;
+}
+
+.oa-benefit-card:hover::before {
+    transform: scaleX(1);
+}
+
+.obc-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.08);
+    line-height: 1;
+    margin-bottom: 14px;
+    transition: color 0.3s;
+}
+
+.oa-benefit-card:hover .obc-number {
+    color: rgba(176, 28, 28, 0.25);
+}
+
+.obc-icon {
+    color: #B01C1C;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.oa-benefit-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 10px;
+}
+
+.oa-benefit-card p {
+    font-size: 0.83rem;
+    color: #8A8790;
+    line-height: 1.75;
+    font-weight: 300;
+}
+
+/* LICENSE BLOCK */
+.oa-license-block {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 40px 36px;
+    background: #0D0D10;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    margin-top: 48px;
+}
+
+.oa-license-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: rgba(176, 28, 28, 0.1);
+    border: 1px solid rgba(176, 28, 28, 0.25);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B01C1C;
+}
+
+.oa-license-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 10px;
+}
+
+.oa-license-body p {
+    font-size: 0.88rem;
+    color: #8A8790;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.oa-license-body strong {
+    color: #D0CCC6;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .oa-wrapper {
+        padding: 120px 5% 80px;
+    }
+
+    .oa-prose-panel {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .oa-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .oa-license-block {
+        flex-direction: column;
+        gap: 16px;
+    }
+}

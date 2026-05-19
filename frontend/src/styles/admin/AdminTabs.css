@@ -1,0 +1,286 @@
+/* ==========================================
+   AdminTabs.css — JSM V3 Final
+   ========================================== */
+
+.admin-tab-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ── Issue banner ─────────────────────────────────────────────────────────── */
+.issue-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 28px;
+    border-left: 3px solid var(--admin-accent);
+    margin-bottom: 36px;
+}
+
+.issue-banner-title {
+    font-family: var(--admin-ff-display, 'Cormorant Garamond', serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--admin-text-main);
+    margin: 0 0 4px;
+}
+
+.issue-banner-sub {
+    margin: 0;
+    color: var(--admin-text-sub);
+    font-size: 0.82rem;
+}
+
+.issue-banner-sub strong {
+    color: var(--admin-text-main);
+}
+
+/* ── Rollover modal ───────────────────────────────────────────────────────── */
+.modal-title {
+    font-family: var(--admin-ff-display, 'Cormorant Garamond', serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--admin-text-main);
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+.rollover-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rollover-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    background: var(--admin-bg-deep);
+    padding: 18px 20px;
+    border-radius: 4px;
+    border: 1px solid var(--admin-border);
+    transition: border-color 0.2s;
+}
+
+.rollover-option.selected {
+    border-color: var(--admin-accent);
+}
+
+.rollover-option input[type="radio"] {
+    margin-top: 2px;
+    accent-color: var(--admin-accent);
+    flex-shrink: 0;
+}
+
+.rollover-option div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rollover-option strong {
+    font-size: 0.88rem;
+    color: var(--admin-text-main);
+    font-weight: 600;
+}
+
+.rollover-option span {
+    font-size: 0.78rem;
+    color: var(--admin-text-sub);
+}
+
+.manual-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--admin-text-sub);
+}
+
+.confirm-btn {
+    background: var(--admin-accent) !important;
+    color: #F0EDE8 !important;
+}
+
+/* ── Filters row ──────────────────────────────────────────────────────────── */
+.submissions-filters {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.search-field {
+    flex: 1;
+    position: relative;
+}
+
+.search-field .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-text-sub);
+    pointer-events: none;
+}
+
+.search-field .admin-input {
+    padding-left: 44px;
+}
+
+.filter-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--admin-bg-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+    padding: 10px 16px;
+}
+
+.filter-icon {
+    color: var(--admin-text-sub);
+    flex-shrink: 0;
+}
+
+.filter-select {
+    background: transparent;
+    border: none;
+    color: var(--admin-text-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: var(--admin-ff, 'DM Sans', sans-serif);
+    cursor: pointer;
+    outline: none;
+}
+
+/* ── Publish tag ──────────────────────────────────────────────────────────── */
+.publish-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+}
+
+.tag-current {
+    background: rgba(176, 28, 28, 0.1);
+    color: var(--admin-accent);
+    border: 1px solid rgba(176, 28, 28, 0.3);
+}
+
+.tag-archive {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--admin-text-sub);
+    border: 1px solid var(--admin-border);
+}
+
+/* ── Stat accent ─────────────────────────────────────────────────────────── */
+.stat-accent {
+    color: var(--admin-accent) !important;
+}
+
+/* ── Loading / error / empty states ─────────────────────────────────────── */
+.tab-loading-state,
+.tab-error-state,
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 40px;
+    text-align: center;
+    background: var(--admin-bg-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    color: var(--admin-text-sub);
+    gap: 12px;
+}
+
+.tab-error-state {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.empty-state h3 {
+    font-family: var(--admin-ff-display, serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--admin-text-main);
+    margin: 0;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.tab-spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--admin-border);
+    border-top-color: var(--admin-accent);
+    border-radius: 50%;
+    animation: tabSpin 0.8s linear infinite;
+}
+
+@keyframes tabSpin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Stub panel ──────────────────────────────────────────────────────────── */
+.stub-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    background: var(--admin-bg-panel);
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    color: var(--admin-text-sub);
+    gap: 16px;
+    min-height: 60vh;
+}
+
+.stub-panel svg {
+    color: var(--admin-accent);
+    opacity: 0.7;
+}
+
+.stub-panel h2 {
+    font-family: var(--admin-ff-display, serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--admin-text-main);
+    margin: 0;
+}
+
+.stub-panel p {
+    margin: 0;
+    font-size: 0.85rem;
+    max-width: 400px;
+    line-height: 1.65;
+}

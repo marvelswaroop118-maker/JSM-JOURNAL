@@ -1,30 +1,30 @@
 import React from "react";
 import { ArrowRight, Send } from "lucide-react";
-import { useNavigate } from "react-router-dom"; // Import hook for navigation
+import { useNavigate } from "react-router-dom";
 import "../styles/Cta.css";
 
 const Cta = () => {
-  const navigate = useNavigate(); // Initialize hook
+  const navigate = useNavigate();
 
   const handleSubmitClick = () => {
-    navigate("/submit"); // Redirect to the submission page
+    navigate("/submit");
   };
 
   return (
     <section className="cta-section">
       <div className="cta-content">
         <div className="icon-badge">
-          <Send size={24} />
+          <Send size={32} strokeWidth={1.2} />
         </div>
 
         <h2>Ready to Publish Your Research?</h2>
         <p>
-          Submit your manuscript and join a community of leading legal scholars
-          shaping the future of law and technology.
+          Submit your manuscript and join a prestigious community of leading legal
+          scholars shaping the future of law, policy, and applied sciences.
         </p>
 
         <button className="cta-btn" onClick={handleSubmitClick}>
-          Submit Your Manuscript <ArrowRight size={20} />
+          Submit Manuscript <ArrowRight size={20} strokeWidth={1.5} />
         </button>
       </div>
     </section>

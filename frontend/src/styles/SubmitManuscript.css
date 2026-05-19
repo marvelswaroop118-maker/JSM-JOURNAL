@@ -1,0 +1,433 @@
+/* =========================================
+   SubmitManuscript.css - JSM Black & Red Theme
+   ========================================= */
+
+/* 1. LIGHT MODE VARIABLES */
+:root {
+    --bg-main: #fdfdfd;
+    --bg-alt: #f8fafc;
+    --text-main: #1a1a1a;
+    --text-sub: #555555;
+    --accent-red: #D32F2F;
+
+    --card-bg: #ffffff;
+    --glass-border: rgba(211, 47, 47, 0.15);
+    --shadow-base: rgba(0, 0, 0, 0.04);
+    --shadow-hover: rgba(211, 47, 47, 0.12);
+    --input-bg: #f9f9f9;
+}
+
+/* 2. DARK MODE VARIABLES */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-main: #050505;
+        --bg-alt: #0a0a0a;
+        --text-main: #ffffff;
+        --text-sub: #b3b3b3;
+
+        --card-bg: #111111;
+        --glass-border: rgba(211, 47, 47, 0.3);
+        --shadow-base: rgba(0, 0, 0, 0.5);
+        --shadow-hover: rgba(211, 47, 47, 0.25);
+        --input-bg: #1a1a1a;
+    }
+}
+
+[data-theme="dark"] {
+    --bg-main: #050505;
+    --bg-alt: #0a0a0a;
+    --text-main: #ffffff;
+    --text-sub: #b3b3b3;
+
+    --card-bg: #111111;
+    --glass-border: rgba(211, 47, 47, 0.3);
+    --shadow-base: rgba(0, 0, 0, 0.5);
+    --shadow-hover: rgba(211, 47, 47, 0.25);
+    --input-bg: #1a1a1a;
+}
+
+/* =========================================
+   PAGE WRAPPER & HEADER
+   ========================================= */
+.submit-wrapper {
+    width: 100vw;
+    max-width: 100%;
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    background: var(--bg-alt);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.submit-wrapper *,
+.submit-wrapper *::before,
+.submit-wrapper *::after {
+    box-sizing: border-box;
+}
+
+.submit-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+.submit-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.submit-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.submit-subtitle {
+    font-size: 1.25rem;
+    color: var(--accent-red);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+/* =========================================
+   FORM CARDS (GLASSMORPHISM)
+   ========================================= */
+.form-card {
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--shadow-base);
+}
+
+.form-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px var(--shadow-hover);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--glass-border);
+    padding-bottom: 15px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-icon {
+    color: var(--accent-red);
+}
+
+.card-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-main);
+}
+
+/* Buttons inside headers */
+.outline-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.outline-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* =========================================
+   INPUTS & GRID
+   ========================================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group.full-width {
+    grid-column: span 2;
+}
+
+.input-group label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    color: var(--text-sub);
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    background: var(--input-bg);
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.clean-input,
+.clean-textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    background: var(--input-bg);
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.clean-textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--accent-red);
+    background: var(--card-bg);
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
+}
+
+/* =========================================
+   CO-AUTHOR BOX
+   ========================================= */
+.co-author-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--bg-alt);
+    border: 1px dashed var(--glass-border);
+    border-radius: 8px;
+}
+
+.co-author-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.co-author-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    font-family: 'Playfair Display', serif;
+}
+
+.remove-author-btn {
+    background: none;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    transition: 0.2s;
+    opacity: 0.8;
+}
+
+.remove-author-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* =========================================
+   FILE UPLOADS
+   ========================================= */
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.upload-box {
+    background: var(--input-bg);
+    padding: 20px;
+    border: 1px dashed var(--glass-border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: var(--accent-red);
+    background: var(--card-bg);
+}
+
+.upload-box label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+.upload-hint {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    margin-bottom: 15px;
+}
+
+.upload-box input[type="file"] {
+    width: 100%;
+    color: var(--text-sub);
+    font-size: 0.9rem;
+}
+
+/* Customizing the default file upload button */
+.upload-box input[type="file"]::file-selector-button {
+    background: var(--bg-main);
+    border: 1px solid var(--glass-border);
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: 0.2s;
+    margin-right: 15px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+.upload-box input[type="file"]::file-selector-button:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.declaration-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.download-link {
+    background: none !important;
+    border: none !important;
+    color: var(--accent-red) !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.download-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
+.submit-actions {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.submit-btn-large {
+    background: var(--accent-red);
+    color: #ffffff;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-size: 1.15rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid var(--accent-red);
+}
+
+.submit-btn-large:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(211, 47, 47, 0.3);
+    background: transparent;
+    color: var(--accent-red);
+}
+
+.submit-btn-large:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+
+    .form-grid,
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-card {
+        padding: 30px 20px;
+    }
+
+    .submit-wrapper {
+        padding-top: 110px;
+    }
+}

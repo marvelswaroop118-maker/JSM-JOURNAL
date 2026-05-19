@@ -1,0 +1,116 @@
+/* =========================================
+   COMPLETE PRELOADER CSS - JSM SIGNATURE
+   ========================================= */
+
+.preloader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #050505;
+    /* Deep Jet Black */
+    z-index: 9999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Fades the entire black background out when zooming starts */
+    transition: background-color 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+/* When the zooming phase hits, make the overlay transparent so the Hero shows underneath */
+.zooming.preloader-overlay {
+    background-color: transparent;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- 1. The Starting Position (Center) --- */
+.preloader-logo-wrapper {
+    position: fixed;
+    top: 50vh;
+    left: 50vw;
+    width: 250px;
+    /* Reduced from 600px since the logo is squarer/denser than a signature */
+    transform: translate(-50%, -50%) scale(1);
+    will-change: transform, opacity;
+    /* Easing for the punchy zoom out of the screen */
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.6s ease-in;
+    z-index: 10001;
+}
+
+/* --- 2. THE POP OUT (ZOOM) DESTINATION --- */
+.zooming .preloader-logo-wrapper {
+    /* Scale massively to push past the camera */
+    transform: translate(-50%, -50%) scale(30);
+    opacity: 0;
+}
+
+/* --- 3. SCALE SVG DRAWING ANIMATIONS --- */
+.logo-paths path {
+    fill: transparent;
+    stroke: #D32F2F;
+    /* JSM Crimson Red */
+    stroke-width: 4px;
+    /* Thin outline for the drawing effect */
+
+    /* 4000 is large enough to cover the entire length of the scale paths */
+    stroke-dasharray: 4000;
+    stroke-dashoffset: 4000;
+
+    /* Draws the line */
+    animation: drawSignature 2s ease-in-out forwards;
+}
+
+/* 🚨 STAGGERED DRAWING EFFECT FOR THE SCALE PARTS */
+.logo-paths path:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.logo-paths path:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.logo-paths path:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.logo-paths path:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+@keyframes drawSignature {
+    0% {
+        stroke-dashoffset: 4000;
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+/* --- 4. THE MELT/FILL EFFECT --- */
+/* Once drawing is done, we fade the stroke out and fade the solid fill in */
+.filling .logo-paths path {
+    fill: #D32F2F;
+    /* JSM Crimson Red */
+    stroke: transparent;
+    transition: fill 0.8s ease, stroke 0.8s ease;
+}
+
+/* =========================================
+   🚨 MOBILE OPTIMIZATIONS 
+   ========================================= */
+@media (max-width: 768px) {
+    .preloader-logo-wrapper {
+        width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .preloader-logo-wrapper {
+        width: 140px;
+    }
+}

@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+/* =========================================
+   Home.css — V3 Premium Dark Luxury
+   ========================================= */
+
+:root {
+    /* Core V3 Palette */
+    --bg-main: #060608;
+    --jsm-gold: #C9952A;
+    --jsm-crimson: #B01C1C;
+    --text-main: #F0EDE8;
+    --text-sub: #A19D98;
+
+    /* Elevated Surfaces */
+    --card-bg: #0D0D10;
+
+    /* Effects & Borders */
+    --glass-border: rgba(201, 149, 42, 0.15);
+    --divider-color: rgba(161, 157, 152, 0.15);
+}
+
+/* =========================================
+   1. SNAP SCROLL WRAPPER
+   ========================================= */
+.home-slide-wrapper {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Hide scrollbar for a seamless, app-like presentation */
+.home-slide-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.home-slide-wrapper {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.slide-section {
+    height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* =========================================
+   2. DOT NAVIGATION
+   ========================================= */
+.slide-dots {
+    position: fixed;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 100;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(201, 149, 42, 0.2);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
+    border: 1px solid transparent;
+}
+
+.dot:hover {
+    background-color: rgba(201, 149, 42, 0.6);
+}
+
+/* Active dot expands and glows JSM Gold */
+.dot.active {
+    height: 28px;
+    border-radius: 14px;
+    background-color: var(--jsm-gold);
+    box-shadow: 0 0 15px rgba(201, 149, 42, 0.4);
+}
+
+/* =========================================
+   3. CTA SLIDE (Slide 4)
+   ========================================= */
+.cta-slide {
+    background: radial-gradient(circle at center, var(--card-bg) 0%, var(--bg-main) 100%);
+}
+
+.cta-content {
+    text-align: center;
+    padding: 0 5%;
+}
+
+.cta-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--jsm-gold);
+    letter-spacing: -0.5px;
+}
+
+.cta-content p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.15rem;
+    max-width: 650px;
+    margin: 0 auto 45px auto;
+    line-height: 1.8;
+    color: var(--text-sub);
+    font-weight: 400;
+}
+
+/* Action Buttons */
+.cta-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.outline-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 35px;
+    border: 1px solid var(--text-sub);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 3px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
+    text-decoration: none;
+}
+
+.outline-btn:hover {
+    border-color: var(--jsm-gold);
+    color: var(--jsm-gold);
+    background: rgba(201, 149, 42, 0.08);
+    transform: translateY(-2px);
+}
+
+.primary-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 35px;
+    background: var(--jsm-crimson);
+    color: #ffffff;
+    border: 1px solid var(--jsm-crimson);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(176, 28, 28, 0.25);
+}
+
+.primary-hero-btn:hover {
+    background: transparent;
+    color: var(--jsm-crimson);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(176, 28, 28, 0.4);
+}
+
+/* =========================================
+   4. SLIDE FOOTER
+   ========================================= */
+.slide-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--divider-color);
+    font-size: 0.95rem;
+    color: var(--text-sub);
+}
+
+.footer-links {
+    display: flex;
+    gap: 35px;
+}
+
+.footer-links a {
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: var(--jsm-gold);
+}
+
+/* =========================================
+   5. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .slide-dots {
+        right: 15px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+    }
+
+    .slide-footer {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+        padding-bottom: 40px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+}

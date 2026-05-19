@@ -1,0 +1,359 @@
+/* ==========================================
+   PublicationPrintPolicy.css — JSM V3 Final
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+.ppp-wrapper {
+    background: #060608;
+    background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(176, 28, 28, 0.07) 0%, transparent 60%);
+    color: #F0EDE8;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 160px 5% 100px;
+}
+
+/* HEADER */
+.ppp-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+.ppp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #B01C1C;
+    margin-bottom: 1.75rem;
+    padding: 5px 14px;
+    border: 1px solid rgba(176, 28, 28, 0.3);
+    border-radius: 100px;
+    background: rgba(176, 28, 28, 0.08);
+}
+
+.ppp-eyebrow::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #B01C1C;
+}
+
+.ppp-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.07;
+    color: #F0EDE8;
+    margin-bottom: 1.25rem;
+}
+
+.ppp-header h1 em {
+    font-style: italic;
+    color: #C9952A;
+}
+
+.ppp-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #8A8790;
+    line-height: 1.8;
+    margin: 0 auto 2rem;
+}
+
+.ppp-header-rule {
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B01C1C, transparent);
+    margin: 0 auto;
+}
+
+/* CONTAINER */
+.ppp-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* SECTIONS */
+.ppp-section {
+    padding: 48px 0;
+}
+
+.ppp-section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4A4852;
+    margin-bottom: 24px;
+}
+
+.ppp-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.ppp-section-label svg {
+    color: #4A4852;
+}
+
+.ppp-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* POLICY CARD */
+.ppp-policy-card {
+    background: #0D0D10;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ppp-card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ppp-card-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: rgba(176, 28, 28, 0.1);
+    border: 1px solid rgba(176, 28, 28, 0.25);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B01C1C;
+}
+
+.ppp-card-header>div:nth-child(2) {
+    flex: 1;
+}
+
+.ppp-card-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 2px;
+}
+
+.ppp-card-header p {
+    font-size: 0.8rem;
+    color: #8A8790;
+    font-weight: 300;
+}
+
+.ppp-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.ppp-badge-primary {
+    background: rgba(176, 28, 28, 0.12);
+    color: #B01C1C;
+    border: 1px solid rgba(176, 28, 28, 0.3);
+}
+
+.ppp-badge-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: #8A8790;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ppp-card-body {
+    padding: 28px 32px;
+}
+
+.ppp-card-body p {
+    font-size: 0.87rem;
+    font-weight: 300;
+    color: #8A8790;
+    line-height: 1.85;
+    margin-bottom: 20px;
+}
+
+.ppp-card-body strong {
+    color: #D0CCC6;
+    font-weight: 500;
+}
+
+/* INCLUSIONS */
+.ppp-inclusions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ppp-inclusion-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: #8A8790;
+    font-weight: 300;
+}
+
+.ppp-inclusion-row svg {
+    color: #10b981;
+    flex-shrink: 0;
+}
+
+/* PRINT GRID */
+.ppp-cost-print-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.ppp-sub-card {
+    background: #060608;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    padding: 22px 20px;
+}
+
+.ppp-sub-icon {
+    color: #B01C1C;
+    margin-bottom: 10px;
+}
+
+.ppp-sub-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 14px;
+}
+
+/* COST LIST */
+.ppp-cost-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ppp-cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ppp-cost-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ppp-cost-service {
+    display: block;
+    font-size: 0.78rem;
+    color: #D0CCC6;
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+.ppp-cost-detail {
+    display: block;
+    font-size: 0.7rem;
+    color: #4A4852;
+    font-weight: 300;
+}
+
+.ppp-cost-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    flex-shrink: 0;
+}
+
+.ppp-note {
+    font-size: 0.72rem;
+    color: #4A4852;
+    font-style: italic;
+    margin-top: 14px;
+}
+
+/* ETHICS BLOCK */
+.ppp-ethics-block {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: rgba(201, 149, 42, 0.05);
+    border: 1px solid rgba(201, 149, 42, 0.15);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-top: 48px;
+}
+
+.ppp-ethics-icon {
+    color: #C9952A;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ppp-ethics-block h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #C9952A;
+    margin-bottom: 8px;
+}
+
+.ppp-ethics-block p {
+    font-size: 0.83rem;
+    color: #8A8790;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.ppp-ethics-block strong {
+    color: #D0CCC6;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .ppp-wrapper {
+        padding: 120px 5% 80px;
+    }
+
+    .ppp-card-header {
+        flex-wrap: wrap;
+    }
+
+    .ppp-cost-print-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ppp-ethics-block {
+        flex-direction: column;
+    }
+}

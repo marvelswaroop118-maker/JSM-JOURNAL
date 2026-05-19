@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+/* =========================================
+   Archives.css - V3 Premium Dark Luxury
+   ========================================= */
+
+:root {
+    /* Core V3 Palette */
+    --bg-main: #060608;
+    --jsm-gold: #C9952A;
+    --jsm-crimson: #B01C1C;
+    --text-main: #F0EDE8;
+    --text-sub: #A19D98;
+
+    /* Elevated Surfaces */
+    --card-bg: #0D0D10;
+    --card-bg-hover: #111116;
+
+    /* Effects & Borders */
+    --glass-border: rgba(201, 149, 42, 0.15);
+    /* Subtle gold border */
+    --divider-color: rgba(161, 157, 152, 0.15);
+    --shadow-base: rgba(0, 0, 0, 0.6);
+    --shadow-hover: rgba(176, 28, 28, 0.2);
+    /* Crimson glow */
+}
+
+/* =========================================
+   1. PAGE WRAPPER & HEADER
+   ========================================= */
+.archives-wrapper {
+    width: 100vw;
+    max-width: 100%;
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'DM Sans', sans-serif;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.archives-wrapper *,
+.archives-wrapper *::before,
+.archives-wrapper *::after {
+    box-sizing: border-box;
+}
+
+.archives-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.archives-header {
+    text-align: center;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--divider-color);
+    padding-bottom: 35px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+
+.archives-header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: var(--jsm-gold);
+    border-radius: 2px;
+}
+
+.archives-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 15px 0;
+    letter-spacing: -0.5px;
+}
+
+.archives-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--jsm-gold);
+    font-size: 1.3rem;
+    margin: 0;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   GLASSMORPHISM UTILITY (V3 LUXURY)
+   ========================================= */
+.glass-panel {
+    background: linear-gradient(145deg, var(--card-bg) 0%, #08080a 100%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px var(--shadow-base);
+    border-radius: 6px;
+}
+
+.archives-loading,
+.no-papers-msg,
+.select-prompt {
+    text-align: center;
+    padding: 60px 20px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-sub);
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.no-papers-msg h3 {
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+/* =========================================
+   2. LAYOUT GRID
+   ========================================= */
+.archives-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* =========================================
+   3. SIDEBAR NAVIGATION
+   ========================================= */
+.archives-sidebar {
+    padding: 30px 25px;
+    position: sticky;
+    top: 140px;
+    border-top: 4px solid var(--jsm-gold);
+}
+
+.volume-group {
+    margin-bottom: 15px;
+}
+
+.volume-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 14px 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.volume-btn:hover {
+    background: rgba(201, 149, 42, 0.05);
+    color: var(--jsm-gold);
+}
+
+.volume-btn.active {
+    background: rgba(201, 149, 42, 0.1);
+    color: var(--jsm-gold);
+    border-left: 3px solid var(--jsm-gold);
+}
+
+.issue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 0 10px 25px;
+    border-left: 1px solid var(--divider-color);
+    margin-left: 22px;
+}
+
+.issue-btn {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 10px 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: 0.3s ease;
+    font-weight: 500;
+}
+
+.issue-btn:hover {
+    background: rgba(176, 28, 28, 0.05);
+    color: var(--text-main);
+}
+
+.issue-btn.active {
+    background: rgba(176, 28, 28, 0.1);
+    color: var(--jsm-crimson);
+    font-weight: 700;
+}
+
+/* =========================================
+   4. MAIN CONTENT AREA
+   ========================================= */
+.current-selection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--divider-color);
+}
+
+.current-selection-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    color: var(--text-main);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.paper-count {
+    background: var(--bg-main);
+    color: var(--jsm-gold);
+    border: 1px solid var(--glass-border);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 15px var(--shadow-base);
+}
+
+.papers-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* =========================================
+   5. PAPER CARDS
+   ========================================= */
+.published-paper-card {
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    border-left: 4px solid var(--jsm-crimson) !important;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
+}
+
+.published-paper-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px var(--shadow-hover);
+    border-color: rgba(176, 28, 28, 0.6) !important;
+    background: var(--card-bg-hover);
+}
+
+.paper-info {
+    flex: 1;
+}
+
+.paper-keywords {
+    margin-bottom: 15px;
+}
+
+.keyword-tag {
+    background: rgba(201, 149, 42, 0.1);
+    color: var(--jsm-gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(201, 149, 42, 0.2);
+}
+
+.paper-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 15px 0;
+    line-height: 1.3;
+}
+
+.paper-authors {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.paper-institution {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Primary Button Fix */
+.read-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--jsm-crimson);
+    color: #ffffff;
+    border: 1px solid var(--jsm-crimson);
+    padding: 14px 28px;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(176, 28, 28, 0.2);
+}
+
+.read-btn:hover {
+    background: transparent;
+    border-color: var(--jsm-crimson);
+    color: var(--jsm-crimson);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(176, 28, 28, 0.35);
+}
+
+/* =========================================
+   6. RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+    .archives-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .archives-sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 10px;
+    }
+
+    .published-paper-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .read-btn {
+        width: 100%;
+    }
+
+    .current-selection-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

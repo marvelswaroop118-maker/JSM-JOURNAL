@@ -1,0 +1,389 @@
+/* ==========================================
+   PeerReviewProcess.css — JSM V3 Final
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+.pr-wrapper {
+    background: #060608;
+    background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(176, 28, 28, 0.07) 0%, transparent 60%);
+    color: #F0EDE8;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 160px 5% 100px;
+}
+
+/* HEADER */
+.pr-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+.pr-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #B01C1C;
+    margin-bottom: 1.75rem;
+    padding: 5px 14px;
+    border: 1px solid rgba(176, 28, 28, 0.3);
+    border-radius: 100px;
+    background: rgba(176, 28, 28, 0.08);
+}
+
+.pr-eyebrow::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #B01C1C;
+}
+
+.pr-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.07;
+    color: #F0EDE8;
+    margin-bottom: 1.25rem;
+}
+
+.pr-header h1 em {
+    font-style: italic;
+    color: #C9952A;
+}
+
+.pr-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #8A8790;
+    line-height: 1.8;
+    margin: 0 auto 2rem;
+}
+
+.pr-header-rule {
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B01C1C, transparent);
+    margin: 0 auto;
+}
+
+/* CONTAINER */
+.pr-container {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* SECTION */
+.pr-section {
+    padding: 56px 0;
+}
+
+.pr-section-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4A4852;
+    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pr-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.pr-section-heading {
+    margin-bottom: 40px;
+}
+
+.pr-section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 300;
+    color: #F0EDE8;
+    margin-bottom: 0.5rem;
+}
+
+.pr-section-heading h2 em {
+    font-style: italic;
+    color: #C9952A;
+}
+
+.pr-section-heading p {
+    font-size: 0.88rem;
+    color: #8A8790;
+    font-weight: 300;
+}
+
+/* DIVIDER */
+.pr-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ROLES GRID */
+.pr-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pr-role-card {
+    background: #0D0D10;
+    padding: 32px 28px;
+    position: relative;
+    transition: background 0.3s ease;
+    cursor: default;
+}
+
+.pr-role-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #B01C1C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pr-role-card:hover {
+    background: #111116;
+}
+
+.pr-role-card:hover::before {
+    transform: scaleX(1);
+}
+
+.prc-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.08);
+    line-height: 1;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+
+.pr-role-card:hover .prc-number {
+    color: rgba(176, 28, 28, 0.25);
+}
+
+.prc-icon {
+    color: #B01C1C;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.pr-role-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 8px;
+}
+
+.pr-role-card p {
+    font-size: 0.8rem;
+    color: #8A8790;
+    line-height: 1.72;
+    font-weight: 300;
+}
+
+/* TIMELINE */
+.pr-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 48px;
+}
+
+.pr-timeline-line {
+    position: absolute;
+    left: 11px;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pr-timeline-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pr-timeline-node:last-child {
+    border-bottom: none;
+}
+
+.pr-node-circle {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #B01C1C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 0;
+    margin-top: 20px;
+}
+
+.pr-node-circle span {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #F0EDE8;
+    letter-spacing: 0;
+}
+
+.pr-node-card {
+    background: #0D0D10;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    padding: 18px 22px;
+    width: 100%;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.pr-node-card:hover {
+    background: #111116;
+    border-color: rgba(176, 28, 28, 0.2);
+}
+
+.pr-node-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 4px;
+}
+
+.pr-node-card p {
+    font-size: 0.8rem;
+    color: #8A8790;
+    line-height: 1.65;
+    font-weight: 300;
+}
+
+/* STANDARDS GRID */
+.pr-standards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.pr-standard-card {
+    background: #0D0D10;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 28px 26px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.pr-standard-card:hover {
+    background: #111116;
+    border-color: rgba(176, 28, 28, 0.2);
+}
+
+.prs-icon {
+    color: #B01C1C;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.pr-standard-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #F0EDE8;
+    margin-bottom: 8px;
+}
+
+.pr-standard-card p {
+    font-size: 0.82rem;
+    color: #8A8790;
+    line-height: 1.72;
+    font-weight: 300;
+}
+
+/* COPE BLOCK */
+.pr-cope-block {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 28px;
+    margin-top: 48px;
+    background: rgba(201, 149, 42, 0.06);
+    border: 1px solid rgba(201, 149, 42, 0.15);
+    border-radius: 6px;
+    color: #C9952A;
+}
+
+.pr-cope-block div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pr-cope-block strong {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #C9952A;
+    letter-spacing: 0.04em;
+}
+
+.pr-cope-block span {
+    font-size: 0.8rem;
+    color: #8A8790;
+    font-weight: 300;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .pr-roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .pr-wrapper {
+        padding: 120px 5% 80px;
+    }
+
+    .pr-roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pr-standards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pr-timeline {
+        padding-left: 36px;
+    }
+}

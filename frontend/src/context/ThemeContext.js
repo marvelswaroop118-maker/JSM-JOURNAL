@@ -1,4 +1,6 @@
+// src/context/ThemeContext.js
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { lightTheme, darkTheme, applyThemeToRoot } from '../theme/theme';
 
 const ThemeContext = createContext();
 
@@ -11,27 +13,37 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  // Check localStorage for saved theme preference, default to 'light'
-  const [theme, setTheme] = useState(() => {
+  const [themeName, setThemeName] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme || 'light';
+    if (savedTheme) return savedTheme;
+
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'light';
   });
 
-  // Apply theme to document root on mount and when theme changes
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    // 1. Determine which theme object to use
+    const activeTheme = themeName === 'dark' ? darkTheme : lightTheme;
+
+    // 2. Inject CSS variables into the root
+    applyThemeToRoot(activeTheme);
+
+    // 3. Save preference and update DOM attributes
+    localStorage.setItem('theme', themeName);
+    document.documentElement.setAttribute('data-theme', themeName);
+    document.body.style.colorScheme = themeName;
+
+  }, [themeName]);
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+    setThemeName((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: themeName, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
 };
-
-

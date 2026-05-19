@@ -1,28 +1,126 @@
-.details {
-max-width: 800px;
-margin: 80px auto;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+/* =========================================
+   Details.css - V3 Premium Dark Luxury
+   ========================================= */
+
+:root {
+  /* Core V3 Palette */
+  --bg-main: #060608;
+  --jsm-gold: #C9952A;
+  --jsm-crimson: #B01C1C;
+  --text-main: #F0EDE8;
+  --text-sub: #A19D98;
+
+  /* Effects & Borders */
+  --glass-border: rgba(201, 149, 42, 0.15);
+  /* Subtle gold border */
+  --divider-color: rgba(161, 157, 152, 0.15);
 }
 
+/* =========================================
+   LAYOUT & TYPOGRAPHY
+   ========================================= */
+.details {
+  max-width: 900px;
+  /* Comfortable reading width */
+  margin: 140px auto 80px;
+  /* 140px top margin ensures it clears the navbar */
+  padding: 0 30px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-main);
+  animation: fadeUpDetails 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUpDetails {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 .details h1 {
-margin: 10px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  margin: 20px 0 35px;
+  color: var(--text-main);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  border-bottom: 1px solid var(--divider-color);
+  padding-bottom: 25px;
+  position: relative;
 }
 
+/* Elegant Gold Accent Line */
+.details h1::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: var(--jsm-gold);
+  border-radius: 2px;
+}
 
+.details p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-sub);
+  margin-bottom: 1.6em;
+  text-align: justify;
+}
+
+/* =========================================
+   PREMIUM 'BACK' BUTTON
+   ========================================= */
 .back {
-display: inline-block;
-margin-top: 30px;
-color: #f5b400;
-font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 50px;
+  padding: 14px 28px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  cursor: pointer;
+
+  /* V3 Outline Style */
+  color: var(--text-sub);
+  background: transparent;
+  border: 1px solid var(--text-sub);
+  border-radius: 3px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
 }
 
-/* ======================
-   DARK MODE
-====================== */
-[data-theme="dark"] .details {
-  color: #e5e7eb;
+.back:hover {
+  background: var(--jsm-crimson);
+  color: #ffffff;
+  border-color: var(--jsm-crimson);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(176, 28, 28, 0.35);
 }
 
-[data-theme="dark"] .details h1 {
-  color: #e5e7eb;
+/* Built-in CSS arrow for ultra-clean rendering */
+.back::before {
+  content: '←';
+  font-size: 1.2rem;
+  line-height: 1;
+  margin-right: 5px;
+  transition: transform 0.4s ease;
+}
+
+.back:hover::before {
+  transform: translateX(-5px);
 }

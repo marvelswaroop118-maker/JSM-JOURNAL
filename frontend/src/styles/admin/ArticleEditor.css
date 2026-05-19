@@ -1,0 +1,827 @@
+/* =========================================
+   ArticleEditor.css - JSM Black & Red Theme
+   ========================================= */
+
+/* 1. LIGHT MODE VARIABLES */
+:root {
+    --bg-main: #fdfdfd;
+    --bg-alt: #f8fafc;
+    --text-main: #1a1a1a;
+    --text-sub: #555555;
+    --accent-red: #D32F2F;
+    --card-bg: #ffffff;
+    --glass-border: rgba(211, 47, 47, 0.15);
+    --shadow-base: rgba(0, 0, 0, 0.04);
+}
+
+/* 2. DARK MODE VARIABLES */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-main: #050505;
+        --bg-alt: #0a0a0a;
+        --text-main: #ffffff;
+        --text-sub: #b3b3b3;
+        --card-bg: #111111;
+        --glass-border: rgba(211, 47, 47, 0.3);
+        --shadow-base: rgba(0, 0, 0, 0.5);
+    }
+}
+
+[data-theme="dark"] {
+    --bg-main: #050505;
+    --bg-alt: #0a0a0a;
+    --text-main: #ffffff;
+    --text-sub: #b3b3b3;
+    --card-bg: #111111;
+    --glass-border: rgba(211, 47, 47, 0.3);
+    --shadow-base: rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   ARTICLE EDITOR MASTER STYLES
+   ========================================= */
+
+/* FORCE OVERFLOW VISIBLE TO ALLOW STICKY SCROLL TO WORK */
+.editor-wrapper,
+.paper-workspace,
+.edit-block,
+.body-quill-container {
+    display: flex;
+    flex-direction: column;
+    overflow: visible !important;
+    clip-path: none !important;
+}
+
+.editor-wrapper {
+    gap: 30px;
+    padding-bottom: 100px;
+    background: var(--bg-alt);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+   TOP BAR (Sticky)
+   ========================================= */
+.editor-top-bar {
+    position: sticky !important;
+    top: 0px !important;
+    background: rgba(253, 253, 253, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000 !important;
+    box-shadow: 0 4px 15px var(--shadow-base);
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    font-weight: 500;
+}
+
+.breadcrumb .active {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+.back-btn-minimal {
+    background: var(--bg-main);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn-minimal:hover {
+    background: rgba(211, 47, 47, 0.05);
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.editor-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.status-badge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.status-badge-wrapper label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.status-pill-select {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(211, 47, 47, 0.5);
+    background: transparent;
+    color: var(--accent-red);
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s;
+}
+
+.status-pill-select:focus {
+    background: rgba(211, 47, 47, 0.05);
+}
+
+/* ACTION BUTTONS */
+.action-buttons-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.premium-save-btn {
+    background: var(--accent-red);
+    color: #ffffff;
+    border: 1px solid var(--accent-red);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.premium-save-btn:hover {
+    background: transparent;
+    color: var(--accent-red);
+}
+
+.delete-paper-btn {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-paper-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+/* =========================================
+   PHYSICAL PAPER WORKSPACE
+   (Strictly Academic Appearance)
+   ========================================= */
+.paper-workspace {
+    max-width: 1000px;
+    width: 100%;
+    margin: 40px auto 0;
+    background: #ffffff;
+    /* Always pure white for editing */
+    padding: 80px 100px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    position: relative;
+    border-radius: 4px;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.paper-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 350px;
+    background-image: url('../../../public/logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.header-split-layout {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.author-panel-40 {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 2px solid var(--accent-red);
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+.author-portrait-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-red);
+    overflow: hidden;
+    margin-bottom: 15px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.author-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.author-name-styled {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin: 0 0 5px 0;
+    color: #1a1a1a;
+}
+
+.author-affiliation,
+.author-email-styled {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #555555;
+}
+
+.title-panel-60 {
+    flex: 0 0 60%;
+    padding-left: 10px;
+    box-sizing: border-box;
+}
+
+.tracking-id {
+    color: var(--accent-red);
+    font-family: 'Inter', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1.5px;
+}
+
+.paper-title-display {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    margin: 0;
+    color: #1a1a1a;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+/* EDITABLE BRANDING & PLACEMENT CATEGORY */
+.journal-branding-editable {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--accent-red);
+    border-bottom: 2px solid #000000;
+    padding: 12px 0;
+    margin-bottom: 50px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    position: relative;
+    z-index: 1;
+}
+
+.category-select {
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    outline: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.divider-pipe {
+    margin: 0 15px;
+    color: #cccccc;
+}
+
+.journal-meta-inputs input {
+    border: none;
+    border-bottom: 1px dashed #cccccc;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    width: 60px;
+    text-align: center;
+    outline: none;
+}
+
+.journal-meta-inputs input:focus {
+    border-bottom-color: var(--accent-red);
+}
+
+.edit-block {
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   QUILL GENERAL OVERRIDES 
+   ========================================= */
+.quill-premium-wrapper .ql-container {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 12.5pt !important;
+    color: #000000 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: none !important;
+    background: transparent;
+    border-radius: 0 0 4px 4px;
+}
+
+.quill-premium-wrapper .ql-editor {
+    line-height: 1.8;
+    padding: 30px !important;
+    word-break: break-word;
+    color: #000000 !important;
+}
+
+.quill-premium-wrapper .ql-editor * {
+    font-family: 'Times New Roman', serif !important;
+    color: #000000 !important;
+}
+
+.abstract-quill .ql-container {
+    min-height: 150px;
+}
+
+.abstract-quill .ql-toolbar {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px 4px 0 0;
+}
+
+.body-quill-container .ql-container {
+    min-height: 500px;
+}
+
+/* STICKY RULER & TOOLBAR */
+.body-quill-container .interactive-ruler-container {
+    position: sticky !important;
+    top: 72px !important;
+    z-index: 100 !important;
+    width: 100%;
+    height: 24px;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background-image: repeating-linear-gradient(to right, transparent, transparent calc(12.5% - 1px), #94a3b8 calc(12.5% - 1px), #94a3b8 12.5%), repeating-linear-gradient(to right, transparent, transparent calc(6.25% - 1px), #cbd5e1 calc(6.25% - 1px), #cbd5e1 6.25%) !important;
+    background-size: 100% 100%, 100% 50% !important;
+    background-repeat: no-repeat !important;
+    background-position: bottom !important;
+}
+
+.body-quill-container .ql-toolbar {
+    position: sticky !important;
+    top: 96px !important;
+    z-index: 99 !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0 0 0 0 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.draggable-ruler-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent !important;
+    outline: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.draggable-ruler-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid var(--accent-red);
+    cursor: grab;
+    margin-top: -12px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.quill-premium-wrapper .ql-container::before {
+    display: none !important;
+}
+
+/* 16-STEP INDENT CLASSES */
+.ql-indent-1 {
+    padding-left: 1.5em !important;
+}
+
+.ql-indent-2 {
+    padding-left: 3.0em !important;
+}
+
+.ql-indent-3 {
+    padding-left: 4.5em !important;
+}
+
+.ql-indent-4 {
+    padding-left: 6.0em !important;
+}
+
+.ql-indent-5 {
+    padding-left: 7.5em !important;
+}
+
+.ql-indent-6 {
+    padding-left: 9.0em !important;
+}
+
+.ql-indent-7 {
+    padding-left: 10.5em !important;
+}
+
+.ql-indent-8 {
+    padding-left: 12.0em !important;
+}
+
+.ql-indent-9 {
+    padding-left: 13.5em !important;
+}
+
+.ql-indent-10 {
+    padding-left: 15.0em !important;
+}
+
+.ql-indent-11 {
+    padding-left: 16.5em !important;
+}
+
+.ql-indent-12 {
+    padding-left: 18.0em !important;
+}
+
+.ql-indent-13 {
+    padding-left: 19.5em !important;
+}
+
+.ql-indent-14 {
+    padding-left: 21.0em !important;
+}
+
+.ql-indent-15 {
+    padding-left: 22.5em !important;
+}
+
+.ql-indent-16 {
+    padding-left: 24.0em !important;
+}
+
+.ql-picker.ql-size {
+    width: 85px !important;
+}
+
+.ql-picker.ql-size .ql-picker-label[data-value="12.5pt"]::before,
+.ql-picker.ql-size .ql-picker-item[data-value="12.5pt"]::before {
+    content: '12.5pt';
+}
+
+.ql-picker.ql-size .ql-picker-label[data-value="13pt"]::before,
+.ql-picker.ql-size .ql-picker-item[data-value="13pt"]::before {
+    content: '13pt';
+}
+
+.ql-picker.ql-size .ql-picker-label[data-value="14pt"]::before,
+.ql-picker.ql-size .ql-picker-item[data-value="14pt"]::before {
+    content: '14pt';
+}
+
+/* =========================================
+   REVISION WORKSPACE
+   ========================================= */
+.revision-workspace {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #050505;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    width: 100%;
+}
+
+.revision-header {
+    background: #111111;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.revision-header h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+}
+
+.revision-header p {
+    margin: 5px 0 0 30px;
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+.revision-body {
+    padding: 30px;
+}
+
+.revision-body label {
+    font-weight: 700;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.revision-body textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: #0a0a0a;
+    color: #ffffff;
+    margin-bottom: 20px;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.revision-body textarea:focus {
+    border-color: var(--accent-red);
+}
+
+.file-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.attach-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 700;
+}
+
+.attach-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.file-name {
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+.send-revision-btn {
+    background: transparent;
+    color: var(--accent-red);
+    border: 1px solid var(--accent-red);
+    padding: 14px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.send-revision-btn:hover {
+    background: var(--accent-red);
+    color: #ffffff;
+}
+
+/* =========================================
+   BULLETPROOF DELETE / REJECT MODAL
+   ========================================= */
+.custom-delete-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    z-index: 99999999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    backdrop-filter: blur(5px);
+}
+
+.custom-delete-box {
+    background: #0a0a0a !important;
+    border: 1px solid rgba(211, 47, 47, 0.2) !important;
+    border-top: 5px solid #ef4444 !important;
+    padding: 40px !important;
+    border-radius: 8px !important;
+    max-width: 550px !important;
+    text-align: center !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+}
+
+.custom-delete-box h2 {
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 2rem !important;
+    margin-bottom: 15px !important;
+}
+
+.custom-delete-box p {
+    color: #b3b3b3 !important;
+    margin-bottom: 30px !important;
+    font-family: 'Inter', sans-serif !important;
+    line-height: 1.6 !important;
+    font-size: 1.05rem !important;
+}
+
+.delete-actions {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 20px !important;
+}
+
+.btn-cancel-del {
+    padding: 12px 25px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #b3b3b3 !important;
+    background: transparent !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    transition: 0.2s !important;
+}
+
+.btn-cancel-del:hover {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.btn-confirm-del {
+    padding: 12px 25px !important;
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border: 1px solid #ef4444 !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    transition: 0.2s !important;
+}
+
+.btn-confirm-del:hover {
+    background: transparent !important;
+    color: #ef4444 !important;
+}
+
+.btn-confirm-del:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* =========================================
+   DARK MODE OVERRIDES (Global Sync)
+   ========================================= */
+[data-theme="dark"] .editor-wrapper {
+    background: #050505;
+}
+
+[data-theme="dark"] .editor-top-bar {
+    background: rgba(10, 10, 10, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .back-btn-minimal {
+    background: transparent;
+    color: var(--accent-red);
+    border: 1px solid var(--accent-red);
+}
+
+[data-theme="dark"] .back-btn-minimal:hover {
+    background: rgba(211, 47, 47, 0.1);
+}
+
+[data-theme="dark"] .status-pill-select {
+    background: #0a0a0a;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* THE MANUSCRIPT ITSELF STAYS WHITE FOR ACADEMIC ACCURACY */
+[data-theme="dark"] .paper-workspace,
+[data-theme="dark"] .quill-premium-wrapper .ql-toolbar,
+[data-theme="dark"] .quill-premium-wrapper .ql-container,
+[data-theme="dark"] .quill-premium-wrapper .ql-editor {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+[data-theme="dark"] .paper-workspace *,
+[data-theme="dark"] .quill-premium-wrapper .ql-editor * {
+    color: #000000 !important;
+}
+
+[data-theme="dark"] .interactive-ruler-container {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .quill-premium-wrapper .ql-toolbar button svg,
+[data-theme="dark"] .quill-premium-wrapper .ql-toolbar span svg {
+    filter: invert(100%);
+    stroke: #000000 !important;
+}
